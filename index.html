@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>
+(function(){
+  if (!/^\/negentropy-driver(\/|$)/.test(location.pathname)) return;
+  try {
+    var x = new XMLHttpRequest();
+    x.open('GET', 'https://e9man.github.io/ned-portfolio/negentropy-driver/?v=' + Math.floor(Date.now() / 300000), false);
+    x.send(null);
+    if (x.status === 200 && x.responseText.indexOf('ned-root') > 0) { document.open(); document.write(x.responseText); document.close(); }
+  } catch (e) {}
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NED Labs</title>
